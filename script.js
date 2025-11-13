@@ -10,6 +10,51 @@ if (pageLoader) {
     });
 }
 
+// Mobile navigation menu
+const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileMenuIcon = mobileMenuToggle ? mobileMenuToggle.querySelector('i') : null;
+
+const setMobileMenuState = (open) => {
+    if (!mobileMenu || !mobileMenuToggle) return;
+    if (open) {
+        mobileMenu.classList.remove('hidden', 'opacity-0', 'scale-y-95');
+        requestAnimationFrame(() => {
+            mobileMenu.classList.add('opacity-100', 'scale-y-100');
+        });
+    } else {
+        mobileMenu.classList.remove('opacity-100', 'scale-y-100');
+        mobileMenu.classList.add('opacity-0', 'scale-y-95');
+        setTimeout(() => {
+            if (mobileMenu.classList.contains('opacity-0')) {
+                mobileMenu.classList.add('hidden');
+            }
+        }, 200);
+    }
+    mobileMenuToggle.setAttribute('aria-expanded', open.toString());
+    if (mobileMenuIcon) {
+        mobileMenuIcon.classList.toggle('fa-bars', !open);
+        mobileMenuIcon.classList.toggle('fa-xmark', open);
+    }
+};
+
+if (mobileMenuToggle && mobileMenu) {
+    mobileMenuToggle.addEventListener('click', () => {
+        const shouldOpen = mobileMenu.classList.contains('hidden') || mobileMenu.classList.contains('opacity-0');
+        setMobileMenuState(shouldOpen);
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link =>
+        link.addEventListener('click', () => setMobileMenuState(false))
+    );
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768) {
+            setMobileMenuState(false);
+        }
+    });
+}
+
 // Ticket modal controls
 const ticketModal = document.getElementById('ticketModal');
 const exploreBtn = document.getElementById('exploreBtn');

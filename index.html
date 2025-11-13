@@ -42,6 +42,14 @@
                 <a href="#events" class="hover:text-purple-400 transition">Events</a>
                 <a href="#contact" class="hover:text-purple-400 transition">Contact</a>
             </div>
+            <button id="mobileMenuToggle" class="md:hidden w-12 h-12 inline-flex items-center justify-center border border-purple-500/50 rounded-full text-purple-200 hover:text-white hover:border-purple-400 transition" aria-label="Toggle navigation" aria-expanded="false">
+                <i class="fa-solid fa-bars text-xl"></i>
+            </button>
+        </div>
+        <div id="mobileMenu" class="md:hidden hidden border-t border-purple-500/30 bg-white/10 backdrop-blur-xl text-center px-6 pb-6 transform transition-all duration-300 origin-top scale-y-95 opacity-0">
+            <a href="#home" class="block py-3 text-lg border-b border-white/5 hover:text-purple-300 transition">Home</a>
+            <a href="#events" class="block py-3 text-lg border-b border-white/5 hover:text-purple-300 transition">Events</a>
+            <a href="#contact" class="block py-3 text-lg hover:text-purple-300 transition">Contact</a>
         </div>
     </nav>
 
